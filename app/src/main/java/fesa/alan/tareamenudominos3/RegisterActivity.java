@@ -74,7 +74,7 @@ public class RegisterActivity extends Activity {
     }
 
     private boolean isValidName(String value) {
-        return value.length() >= 2 && value.length() <= 64 && value.matches("[A-Za-zÃÃ‰ÃÃ“ÃšÃ¡Ã©Ã­Ã³ÃºÃ‘Ã± ]+");
+        return value.length() >= 2 && value.length() <= 64 && value.matches("[A-Za-z ]+");
     }
 
     private boolean isValidEmail(String value) {

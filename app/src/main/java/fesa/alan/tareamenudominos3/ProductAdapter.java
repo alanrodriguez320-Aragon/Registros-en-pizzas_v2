@@ -9,6 +9,8 @@ import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.bumptech.glide.Glide;
+
 import java.util.List;
 
 public class ProductAdapter extends RecyclerView.Adapter<ProductAdapter.ProductViewHolder> {
@@ -16,6 +18,12 @@ public class ProductAdapter extends RecyclerView.Adapter<ProductAdapter.ProductV
 
     public ProductAdapter(List<ProductItem> products) {
         this.products = products;
+    }
+
+    public void replaceProducts(List<ProductItem> newProducts) {
+        products.clear();
+        products.addAll(newProducts);
+        notifyDataSetChanged();
     }
 
     @NonNull
@@ -28,9 +36,19 @@ public class ProductAdapter extends RecyclerView.Adapter<ProductAdapter.ProductV
     @Override
     public void onBindViewHolder(@NonNull ProductViewHolder holder, int position) {
         ProductItem product = products.get(position);
-        holder.image.setImageResource(product.getLocalImageResId());
         holder.name.setText(product.getName());
         holder.description.setText(product.getDescription());
+        holder.price.setText(product.getPrice() > 0 ? "$" + (int) product.getPrice() : "");
+        String remoteUrl = product.getRemoteUrl();
+        if (remoteUrl == null || remoteUrl.isEmpty()) {
+            holder.image.setImageResource(product.getLocalImageResId());
+        } else {
+            Glide.with(holder.itemView.getContext())
+                    .load(remoteUrl)
+                    .placeholder(product.getLocalImageResId())
+                    .error(product.getLocalImageResId())
+                    .into(holder.image);
+        }
     }
 
     @Override
@@ -42,12 +60,14 @@ public class ProductAdapter extends RecyclerView.Adapter<ProductAdapter.ProductV
         ImageView image;
         TextView name;
         TextView description;
+        TextView price;
 
         ProductViewHolder(@NonNull View itemView) {
             super(itemView);
             image = itemView.findViewById(R.id.productImage);
             name = itemView.findViewById(R.id.productName);
             description = itemView.findViewById(R.id.productDescription);
+            price = itemView.findViewById(R.id.productPrice);
         }
     }
 }
