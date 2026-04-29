@@ -16,6 +16,8 @@ public class MainActivity extends Activity {
         connectCategory(R.id.cardPollo, R.id.buttonPollo, ProductData.CATEGORY_POLLO);
         connectCategory(R.id.cardAdicionales, R.id.buttonAdicionales, ProductData.CATEGORY_ADICIONALES);
         connectCategory(R.id.cardBebidas, R.id.buttonBebidas, ProductData.CATEGORY_BEBIDAS);
+        findViewById(R.id.buttonRegistro).setOnClickListener(v -> startActivity(new Intent(this, RegisterActivity.class)));
+        findViewById(R.id.buttonInicioSesion).setOnClickListener(v -> startActivity(new Intent(this, LoginActivity.class)));
     }
 
     private void connectCategory(int cardId, int buttonId, String category) {
