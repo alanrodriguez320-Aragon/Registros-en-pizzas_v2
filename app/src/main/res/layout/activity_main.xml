@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/soft_gray">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="120dp"
+            android:background="@drawable/header_background"
+            android:gravity="center_vertical"
+            android:orientation="vertical"
+            android:padding="20dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Domino's Pizza"
+                android:textColor="#FFFFFF"
+                android:textSize="30sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="Menu principal"
+                android:textColor="#EAF6FB"
+                android:textSize="16sp" />
+        </LinearLayout>
+
+        <GridLayout
+            android:id="@+id/menuGrid"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:alignmentMode="alignMargins"
+            android:columnCount="2"
+            android:padding="12dp"
+            android:useDefaultMargins="true">
+
+            <LinearLayout
+                android:id="@+id/cardPizzas"
+                style="@style/MenuCard">
+                <ImageButton
+                    android:id="@+id/buttonPizzas"
+                    style="@style/MenuImageButton"
+                    android:contentDescription="Pizzas"
+                    android:src="@drawable/pizza" />
+                <TextView style="@style/MenuLabel" android:text="Pizzas" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/cardPollo"
+                style="@style/MenuCard">
+                <ImageButton
+                    android:id="@+id/buttonPollo"
+                    style="@style/MenuImageButton"
+                    android:contentDescription="Pollo"
+                    android:src="@drawable/pollo" />
+                <TextView style="@style/MenuLabel" android:text="Pollo" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/cardAdicionales"
+                style="@style/MenuCard">
+                <ImageButton
+                    android:id="@+id/buttonAdicionales"
+                    style="@style/MenuImageButton"
+                    android:contentDescription="Adicionales"
+                    android:src="@drawable/adicionales" />
+                <TextView style="@style/MenuLabel" android:text="Adicionales" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/cardBebidas"
+                style="@style/MenuCard">
+                <ImageButton
+                    android:id="@+id/buttonBebidas"
+                    style="@style/MenuImageButton"
+                    android:contentDescription="Bebidas"
+                    android:src="@drawable/bebidas" />
+                <TextView style="@style/MenuLabel" android:text="Bebidas" />
+            </LinearLayout>
+        </GridLayout>
+    </LinearLayout>
+</ScrollView>
